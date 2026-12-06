@@ -12,6 +12,7 @@
   <!-- Runtime: project packages -->
   <exec_depend>snake_description</exec_depend>
   <exec_depend>snake_gait</exec_depend>
+  <exec_depend>snake_chassis</exec_depend>
 
   <!-- Runtime: ros2_control (controller manager, mock hardware, controllers) -->
   <exec_depend>controller_manager</exec_depend>

@@ -29,9 +29,10 @@
       <material name="snake_grey" />
     </visual>
     <collision>
-      <origin xyz="0 0 0" rpy="1.5707963 0 0" />
+      <!-- box matching the hull's flat bottom face (mesh collisions ignore friction in gz) -->
+      <origin xyz="-0.04 0 -0.00125" rpy="0 0 0" />
       <geometry>
-        <mesh filename="package://snake_description/meshes/link_1.stl" />
+        <box size="0.10 0.018 0.0325" />
       </geometry>
     </collision>
   </link>
@@ -61,9 +62,10 @@
       <material name="snake_grey" />
     </visual>
     <collision>
-      <origin xyz="0 0 0" rpy="1.5707963 0 0" />
+      <!-- box matching the hull's flat bottom face (mesh collisions ignore friction in gz) -->
+      <origin xyz="-0.04 0 -0.00125" rpy="0 0 0" />
       <geometry>
-        <mesh filename="package://snake_description/meshes/link_1.stl" />
+        <box size="0.10 0.018 0.0325" />
       </geometry>
     </collision>
   </link>
@@ -93,9 +95,10 @@
       <material name="snake_grey" />
     </visual>
     <collision>
-      <origin xyz="0 0 0" rpy="1.5707963 0 0" />
+      <!-- box matching the hull's flat bottom face (mesh collisions ignore friction in gz) -->
+      <origin xyz="-0.04 0 -0.00125" rpy="0 0 0" />
       <geometry>
-        <mesh filename="package://snake_description/meshes/link_1.stl" />
+        <box size="0.10 0.018 0.0325" />
       </geometry>
     </collision>
   </link>
@@ -125,9 +128,10 @@
       <material name="snake_grey" />
     </visual>
     <collision>
-      <origin xyz="0 0 0" rpy="1.5707963 0 0" />
+      <!-- box matching the hull's flat bottom face (mesh collisions ignore friction in gz) -->
+      <origin xyz="-0.04 0 -0.00125" rpy="0 0 0" />
       <geometry>
-        <mesh filename="package://snake_description/meshes/link_1.stl" />
+        <box size="0.10 0.018 0.0325" />
       </geometry>
     </collision>
   </link>
@@ -157,9 +161,10 @@
       <material name="snake_grey" />
     </visual>
     <collision>
-      <origin xyz="0 0 0" rpy="1.5707963 0 0" />
+      <!-- box matching the hull's flat bottom face (mesh collisions ignore friction in gz) -->
+      <origin xyz="-0.04 0 -0.00125" rpy="0 0 0" />
       <geometry>
-        <mesh filename="package://snake_description/meshes/link_1.stl" />
+        <box size="0.10 0.018 0.0325" />
       </geometry>
     </collision>
   </link>
@@ -189,9 +194,10 @@
       <material name="snake_grey" />
     </visual>
     <collision>
-      <origin xyz="0 0 0" rpy="1.5707963 0 0" />
+      <!-- box matching the hull's flat bottom face (mesh collisions ignore friction in gz) -->
+      <origin xyz="-0.04 0 -0.00125" rpy="0 0 0" />
       <geometry>
-        <mesh filename="package://snake_description/meshes/link_1.stl" />
+        <box size="0.10 0.018 0.0325" />
       </geometry>
     </collision>
   </link>
@@ -221,9 +227,10 @@
       <material name="snake_grey" />
     </visual>
     <collision>
-      <origin xyz="0 0 0" rpy="1.5707963 0 0" />
+      <!-- box matching the hull's flat bottom face (mesh collisions ignore friction in gz) -->
+      <origin xyz="-0.04 0 -0.00125" rpy="0 0 0" />
       <geometry>
-        <mesh filename="package://snake_description/meshes/link_1.stl" />
+        <box size="0.10 0.018 0.0325" />
       </geometry>
     </collision>
   </link>
@@ -253,9 +260,10 @@
       <material name="snake_grey" />
     </visual>
     <collision>
-      <origin xyz="0 0 0" rpy="1.5707963 0 0" />
+      <!-- box matching the hull's flat bottom face (mesh collisions ignore friction in gz) -->
+      <origin xyz="-0.04 0 -0.00125" rpy="0 0 0" />
       <geometry>
-        <mesh filename="package://snake_description/meshes/link_1.stl" />
+        <box size="0.10 0.018 0.0325" />
       </geometry>
     </collision>
   </link>
@@ -285,9 +293,10 @@
       <material name="snake_grey" />
     </visual>
     <collision>
-      <origin xyz="0 0 0" rpy="1.5707963 0 0" />
+      <!-- box matching the hull's flat bottom face (mesh collisions ignore friction in gz) -->
+      <origin xyz="-0.04 0 -0.00125" rpy="0 0 0" />
       <geometry>
-        <mesh filename="package://snake_description/meshes/link_1.stl" />
+        <box size="0.10 0.018 0.0325" />
       </geometry>
     </collision>
   </link>
@@ -317,9 +326,10 @@
       <material name="snake_grey" />
     </visual>
     <collision>
-      <origin xyz="0 0 0" rpy="1.5707963 0 0" />
+      <!-- box matching the hull's flat bottom face (mesh collisions ignore friction in gz) -->
+      <origin xyz="-0.04 0 -0.00125" rpy="0 0 0" />
       <geometry>
-        <mesh filename="package://snake_description/meshes/link_1.stl" />
+        <box size="0.10 0.018 0.0325" />
       </geometry>
     </collision>
   </link>

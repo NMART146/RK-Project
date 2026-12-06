@@ -53,7 +53,7 @@ def generate_launch_description():
         executable="robot_state_publisher",
         name="robot_state_publisher",
         output="both",
-        parameters=[robot_description],
+        parameters=[robot_description, {"publish_frequency": 100.0}],
     )
 
     joint_state_broadcaster_spawner = Node(
@@ -78,6 +78,12 @@ def generate_launch_description():
         parameters=[snake_gait_params],
     )
 
+    virt_chassis_node = Node(
+        package="snake_chassis",
+        executable="virt_chassis",
+        output="screen",
+    )
+
     rviz_config = PathJoinSubstitution(
         [
             FindPackageShare("snake_bringup"),
@@ -100,6 +106,7 @@ def generate_launch_description():
         joint_state_broadcaster_spawner,
         robot_controller_spawner,
         snake_gait_node,
+        virt_chassis_node,
         rviz2,
         
     ]

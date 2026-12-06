@@ -68,7 +68,12 @@ def generate_launch_description():
     clock_bridge = Node(
         package="ros_gz_bridge",
         executable="parameter_bridge",
-        arguments=["/clock@rosgraph_msgs/msg/Clock[gz.msgs.Clock"],
+        arguments=[
+            "/clock@rosgraph_msgs/msg/Clock[gz.msgs.Clock",
+            "/model/snakebot/odometry@nav_msgs/msg/Odometry[gz.msgs.Odometry",
+            "/model/snakebot/pose@tf2_msgs/msg/TFMessage[gz.msgs.Pose_V",
+        ],
+        remappings=[("/model/snakebot/pose", "/tf")],
         output="screen",
     )
 
@@ -77,7 +82,7 @@ def generate_launch_description():
         executable="robot_state_publisher",
         name="robot_state_publisher",
         output="both",
-        parameters=[robot_description, {"use_sim_time": True}],
+        parameters=[robot_description, {"use_sim_time": True}, {"publish_frequency": 100.0}],
     )
 
     # Spawn the robot from the /robot_description topic, slightly above the ground
@@ -106,6 +111,15 @@ def generate_launch_description():
         package="snake_gait",
         executable="snake_gait_node",
         parameters=[snake_gait_params, {"use_sim_time": True}],
+        output="screen",
+    )
+
+    # Virtual chassis frame (link_1 -> virtual_chassis). Safe to start right away:
+    # it skips cycles until /tf has the link transforms.
+    virt_chassis_node = Node(
+        package="snake_chassis",
+        executable="virt_chassis",
+        parameters=[{"use_sim_time": True}],
         output="screen",
     )
 
@@ -145,6 +159,7 @@ def generate_launch_description():
             start_jsb_after_spawn,
             start_controller_after_jsb,
             start_gait_after_controller,
+            virt_chassis_node,
             rviz2,
         ]
     )
