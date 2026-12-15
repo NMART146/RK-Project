@@ -39,8 +39,6 @@ class VirtChassis(Node):
         self.tf_listener = TransformListener(self.tf_buffer, self)
         self.tf_broadcaster = TransformBroadcaster(self)
 
-        self.centroids = None
-
         self.timer = self.create_timer(1.0 / rate, self.tf_listener_callback)
 
         self.linknames = [f'link_{i}' for i in range(1, link_count)]
@@ -51,11 +49,10 @@ class VirtChassis(Node):
         centroids = np.zeros((len(self.linknames), 3))
 
         for i, link in enumerate(self.linknames):
-            # The link's center, expressed in the link's own frame
+            #get center point
             center = PointStamped()
             center.header.frame_id = link
-            center.point.x = CENTROID_IN_LINK[0]   # -0.05
-            # header.stamp left at 0 = "use the latest available transform"
+            center.point.x = CENTROID_IN_LINK[0]   # moves the point to the normal centroid position
 
             try:
                 # Looks up link -> reference_frame and applies it to the point in one step
@@ -67,9 +64,8 @@ class VirtChassis(Node):
                     throttle_duration_sec=2.0)
                 return
 
-            centroids[i] = [p.x, p.y, p.z]
+            centroids[i] = [p.x, p.y, p.z] #saves the centroid
 
-        self.centroids = centroids
 
         geo_center = centroids.mean(axis=0) #gives per column means
         U, S, Vtrans = np.linalg.svd(centroids - geo_center, full_matrices=False) #full matricies reduces u
@@ -82,6 +78,7 @@ class VirtChassis(Node):
             if np.dot(V[:,0], centroids[0] - geo_center) < 0: V[:,0] = -V[:,0]  # first frame: x toward head
             if np.cross(V[:,0], V[:,1])[2] < 0: V[:,1] = -V[:,1] # ensure second axis is pointing up
 
+        #cross the first two frames to get z axis
         V[:,2] = np.cross(V[:, 0], V[:, 1])
         self.Vlast = V
 
