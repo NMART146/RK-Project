@@ -10,11 +10,8 @@ from launch_ros.actions import Node
 from launch_ros.parameter_descriptions import ParameterValue
 from launch_ros.substitutions import FindPackageShare
 
-# used some claude to get this working, derived from the rviz launch file
 
 def generate_launch_description():
-
-    # --- Launch arguments ---
     gz_args = LaunchConfiguration("gz_args")
     use_rviz = LaunchConfiguration("rviz")
 
@@ -25,11 +22,10 @@ def generate_launch_description():
     )
     declare_rviz = DeclareLaunchArgument(
         "rviz",
-        default_value="true",
+        default_value="false",
         description="Start RViz",
     )
 
-    # --- Paths ---
     urdf_path = PathJoinSubstitution(
         [FindPackageShare("snake_description"), "urdf", "snake_robot.urdf.xacro"]
     )
@@ -40,21 +36,17 @@ def generate_launch_description():
         [FindPackageShare("snake_bringup"), "rviz", "snake.rviz"]
     )
 
-    # Let Gazebo resolve package://snake_description/meshes/... by adding the
-    # directory that contains snake_description's share folder to its resource path.
     gz_resource_path = AppendEnvironmentVariable(
         "GZ_SIM_RESOURCE_PATH",
         os.path.dirname(get_package_share_directory("snake_description")),
     )
 
-    # --- Robot description (Gazebo hardware) ---
     robot_description_content = ParameterValue(
         Command([FindExecutable(name="xacro"), " ", urdf_path, " gazebo:=true"]),
         value_type=str,
     )
     robot_description = {"robot_description": robot_description_content}
 
-    # --- Gazebo ---
     gazebo = IncludeLaunchDescription(
         PythonLaunchDescriptionSource(
             PathJoinSubstitution(
@@ -64,7 +56,10 @@ def generate_launch_description():
         launch_arguments={"gz_args": gz_args, "on_exit_shutdown": "true"}.items(),
     )
 
-    # Bridge the simulation clock into ROS so use_sim_time works
+    imu_bridge_args = [
+        f"/snakebot/link_{i}/imu@sensor_msgs/msg/Imu[gz.msgs.IMU"
+        for i in range(1, 11)
+    ]
     clock_bridge = Node(
         package="ros_gz_bridge",
         executable="parameter_bridge",
@@ -72,6 +67,7 @@ def generate_launch_description():
             "/clock@rosgraph_msgs/msg/Clock[gz.msgs.Clock",
             "/model/snakebot/odometry@nav_msgs/msg/Odometry[gz.msgs.Odometry",
             "/model/snakebot/pose@tf2_msgs/msg/TFMessage[gz.msgs.Pose_V",
+            *imu_bridge_args,
         ],
         remappings=[("/model/snakebot/pose", "/tf")],
         output="screen",
@@ -85,7 +81,6 @@ def generate_launch_description():
         parameters=[robot_description, {"use_sim_time": True}, {"publish_frequency": 100.0}],
     )
 
-    # Spawn the robot from the /robot_description topic, slightly above the ground
     spawn_robot = Node(
         package="ros_gz_sim",
         executable="create",
@@ -93,7 +88,6 @@ def generate_launch_description():
         output="screen",
     )
 
-    # --- Controllers (the controller manager lives inside Gazebo) ---
     joint_state_broadcaster_spawner = Node(
         package="controller_manager",
         executable="spawner",
@@ -106,7 +100,6 @@ def generate_launch_description():
         arguments=["snake_gait_controller"],
     )
 
-    # --- Gait + visualization ---
     snake_gait_node = Node(
         package="snake_gait",
         executable="snake_gait_node",
@@ -114,12 +107,18 @@ def generate_launch_description():
         output="screen",
     )
 
-    # Virtual chassis frame (link_1 -> virtual_chassis). Safe to start right away:
-    # it skips cycles until /tf has the link transforms.
-    virt_chassis_node = Node(
-        package="snake_chassis",
-        executable="virt_chassis",
-        parameters=[{"use_sim_time": True}],
+    multi_imu_node = Node(
+        package="snake_localization",
+        executable="multi_imu_fusion",
+        parameters=[
+            {"use_sim_time": True},
+            {"link_count": 10},
+            {"minimum_sensors": 10},
+            {"world_frame": "odom"},
+            {"imu_frame": "virtual_chassis"},
+            {"rpy_topic": "/rpy"},
+            {"publish_tf": True},
+        ],
         output="screen",
     )
 
@@ -132,8 +131,6 @@ def generate_launch_description():
         condition=IfCondition(use_rviz),
     )
 
-    # --- Startup ordering ---
-    # robot spawned -> joint_state_broadcaster -> snake_gait_controller -> gait node
     start_jsb_after_spawn = RegisterEventHandler(
         OnProcessExit(target_action=spawn_robot, on_exit=[joint_state_broadcaster_spawner])
     )
@@ -159,7 +156,7 @@ def generate_launch_description():
             start_jsb_after_spawn,
             start_controller_after_jsb,
             start_gait_after_controller,
-            virt_chassis_node,
+            multi_imu_node,
             rviz2,
         ]
     )

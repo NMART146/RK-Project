@@ -79,8 +79,8 @@ def generate_launch_description():
     )
 
     virt_chassis_node = Node(
-        package="snake_chassis",
-        executable="virt_chassis",
+        package="snake_localization",
+        executable="virtual_chassis",
         output="screen",
     )
 

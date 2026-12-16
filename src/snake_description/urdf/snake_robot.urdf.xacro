@@ -21,4 +21,17 @@
   <xacro:gazebo_friction_setup link_name="link_8"/>
   <xacro:gazebo_friction_setup link_name="link_9"/>
   <xacro:gazebo_friction_setup link_name="link_10"/>
+
+  
+  <xacro:add_link_imu link_name="link_1" topic_name="/snakebot/link_1/imu"/>
+  <xacro:add_link_imu link_name="link_2" topic_name="/snakebot/link_2/imu"/>
+  <xacro:add_link_imu link_name="link_3" topic_name="/snakebot/link_3/imu"/>
+  <xacro:add_link_imu link_name="link_4" topic_name="/snakebot/link_4/imu"/>
+  <xacro:add_link_imu link_name="link_5" topic_name="/snakebot/link_5/imu"/>
+  <xacro:add_link_imu link_name="link_6" topic_name="/snakebot/link_6/imu"/>
+  <xacro:add_link_imu link_name="link_7" topic_name="/snakebot/link_7/imu"/>
+  <xacro:add_link_imu link_name="link_8" topic_name="/snakebot/link_8/imu"/>
+  <xacro:add_link_imu link_name="link_9" topic_name="/snakebot/link_9/imu"/>
+  <xacro:add_link_imu link_name="link_10" topic_name="/snakebot/link_10/imu"/>
+
 </robot>
